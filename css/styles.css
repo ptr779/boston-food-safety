@@ -1,0 +1,26 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #243447;
+}
+
+header {
+    padding: 20px 30px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #dddddd;
+}
+
+h1 {
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0;
+    color: #64748b;
+}
+
+#map {
+    height: 75vh;
+    width: 100%;
+}
