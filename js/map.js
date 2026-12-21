@@ -23,34 +23,40 @@ async function loadData() {
 
         const data = await response.json();
 
-        // Create a marker cluster group
-        const markers = L.markerClusterGroup();
+        // Access filter controls
+        const yearFilter = document.getElementById("yearFilter");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const resultFilter = document.getElementById("resultFilter");
+        const resetFilters = document.getElementById("resetFilters");
 
-        // Create the inspection layer
-        const inspectionLayer = L.geoJSON(data, {
-            filter: feature => feature.geometry !== null,
+        // Access category and result catalogs
+        const catalogs = data.metadata.catalogos;
 
-            onEachFeature: function (feature, layer) {
-                layer.bindPopup(
-                    "Inspection records: " +
-                    feature.properties.registos.toLocaleString("en-US")
-                );
-            }
+        // Populate year filter
+        for (let year = 2006; year <= 2020; year++) {
+            yearFilter.add(new Option(year, year));
+        }
+
+        yearFilter.add(new Option("Unknown year", "unknown"));
+
+        // Populate category filter
+        catalogs.categoria.forEach((category, index) => {
+            categoryFilter.add(new Option(category, index));
         });
 
-        // Add inspection locations to the cluster group
-        markers.addLayer(inspectionLayer);
-        markers.addTo(map);
+        // Populate result filter
+        catalogs.resultado.forEach((result, index) => {
+            resultFilter.add(new Option(result, index));
+        });
+
+        // Create marker cluster group
+        const markers = L.markerClusterGroup().addTo(map);
 
         // Create proportional circle layer
-        const proportionalLayer = L.geoJSON(data, {
-            filter: feature => feature.geometry !== null,
-
+        const proportionalLayer = L.geoJSON(null, {
             pointToLayer: function (feature, latlng) {
-                const records = feature.properties.registos;
-
                 return L.circleMarker(latlng, {
-                    radius: Math.sqrt(records) * 0.65,
+                    radius: Math.sqrt(feature.properties.registos) * 0.65,
                     color: "#2E75B6",
                     weight: 1,
                     fillColor: "#2E75B6",
@@ -74,11 +80,124 @@ async function loadData() {
             collapsed: false
         }).addTo(map);
 
-        // Adjust the map to the dataset's geographic extent
-        map.fitBounds(markers.getBounds());
+        // Update both map layers according to selected filters
+        function updateMap() {
 
-        console.log("Dataset loaded successfully.");
-        console.log("Mapped locations:", inspectionLayer.getLayers().length);
+            const selectedYear = yearFilter.value;
+            const selectedCategory = categoryFilter.value;
+            const selectedResult = resultFilter.value;
+
+            const filteredFeatures = [];
+
+            // Process each geographic location
+            data.features.forEach(feature => {
+
+                if (feature.geometry === null) return;
+
+                let recordCount = 0;
+
+                // Process individual inspection record groups
+                feature.properties.detalhe.forEach(record => {
+
+                    const year = String(record[0] ?? "")
+                        .trim().slice(0, 4) || "unknown";
+
+                    const category = String(record[1]);
+                    const result = String(record[2]);
+                    const count = record[4];
+
+                    const matchesYear =
+                        selectedYear === "all" ||
+                        year === selectedYear;
+
+                    const matchesCategory =
+                        selectedCategory === "all" ||
+                        category === selectedCategory;
+
+                    const matchesResult =
+                        selectedResult === "all" ||
+                        result === selectedResult;
+
+                    if (matchesYear &&
+                        matchesCategory &&
+                        matchesResult) {
+
+                        recordCount += count;
+                    }
+                });
+
+                // Retain locations with matching records
+                if (recordCount > 0) {
+                    filteredFeatures.push({
+                        type: "Feature",
+                        geometry: feature.geometry,
+                        properties: {
+                            registos: recordCount
+                        }
+                    });
+                }
+            });
+
+            // Create filtered GeoJSON
+            const filteredData = {
+                type: "FeatureCollection",
+                features: filteredFeatures
+            };
+
+            // Clear previous map layers
+            markers.clearLayers();
+            proportionalLayer.clearLayers();
+
+            // Update cluster layer
+            const inspectionLayer = L.geoJSON(filteredData, {
+                onEachFeature: function (feature, layer) {
+                    layer.bindPopup(
+                        "Inspection records: " +
+                        feature.properties.registos.toLocaleString("en-US")
+                    );
+                }
+            });
+
+            markers.addLayer(inspectionLayer);
+
+            // Update proportional circles
+            proportionalLayer.addData(filteredData);
+
+            // Calculate summary statistics
+            const totalRecords = filteredFeatures.reduce(
+                (sum, feature) => sum + feature.properties.registos, 0
+            );
+
+            console.log("Matching locations:", filteredFeatures.length);
+            console.log("Matching records:", totalRecords);
+            // Update summary indicators
+            document.getElementById("totalRecords").textContent =
+                totalRecords.toLocaleString("en-US");
+
+            document.getElementById("totalLocations").textContent =
+                filteredFeatures.length.toLocaleString("en-US");
+        }
+
+        // Listen for filter changes
+        yearFilter.addEventListener("change", updateMap);
+        categoryFilter.addEventListener("change", updateMap);
+        resultFilter.addEventListener("change", updateMap);
+
+        // Reset all filters
+        resetFilters.addEventListener("click", function () {
+            yearFilter.value = "all";
+            categoryFilter.value = "all";
+            resultFilter.value = "all";
+
+            updateMap();
+        });
+
+        // Initial map display
+        updateMap();
+
+        if (markers.getBounds().isValid()) {
+            map.fitBounds(markers.getBounds());
+        }
 
     } catch (error) {
         console.error("Error loading dataset:", error);

@@ -27,9 +27,54 @@
         <h1>Boston Food Safety Explorer</h1>
         <p>Exploring food establishment inspection records, 2006–2020</p>
     </header>
+    <!-- Summary indicators -->
+    <section class="summary" aria-live="polite">
 
+        <div class="summary-card">
+            <span class="summary-label">Matching inspection records</span>
+            <span class="summary-value" id="totalRecords">—</span>
+        </div>
+
+        <div class="summary-card">
+            <span class="summary-label">Geographic locations</span>
+            <span class="summary-value" id="totalLocations">—</span>
+        </div>
+
+    </section>
     <main>
-        <div id="map"></div>
+        <main>
+
+    <!-- Filter panel -->
+    <section class="filters">
+
+        <div class="filter-group">
+            <label for="yearFilter">Year</label>
+            <select id="yearFilter">
+                <option value="all">All years</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="categoryFilter">Establishment category</label>
+            <select id="categoryFilter">
+                <option value="all">All categories</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="resultFilter">Inspection result</label>
+            <select id="resultFilter">
+                <option value="all">All results</option>
+            </select>
+        </div>
+
+        <button id="resetFilters">Reset filters</button>
+
+    </section>
+
+    <div id="map"></div>
+
+        </main>
     </main>
 
     <!-- Leaflet JavaScript -->
