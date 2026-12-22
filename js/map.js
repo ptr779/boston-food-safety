@@ -51,7 +51,23 @@ async function loadData() {
         catalogs.resultado.forEach((result, index) => {
             resultFilter.add(new Option(result, index));
         });
+        // Create a popup for each geographic location
+        function createLocationPopup(feature) {
+            const [longitude, latitude] = feature.geometry.coordinates;
+            const records = feature.properties.registos;
 
+            return `
+                <h3>Inspection location</h3>
+
+                <strong>Matching records:</strong>
+                ${records.toLocaleString("en-US")}<br>
+
+                <strong>Latitude:</strong> ${latitude.toFixed(5)}<br>
+                <strong>Longitude:</strong> ${longitude.toFixed(5)}<br><br>
+
+                <small>Record count reflects the selected filters.</small>
+            `;
+        }
         // Create marker cluster group
         const markers = L.markerClusterGroup().addTo(map);
 
@@ -68,10 +84,7 @@ async function loadData() {
             },
 
             onEachFeature: function (feature, layer) {
-                layer.bindPopup(
-                    "Inspection records: " +
-                    feature.properties.registos.toLocaleString("en-US")
-                );
+                layer.bindPopup(createLocationPopup(feature));
             }
         });
 
@@ -125,9 +138,9 @@ async function loadData() {
                     <strong>Records per location</strong>
 
                     ${[25, 100, 1000].map(count => {
-                        const diameter = Math.sqrt(count) * 1.3;
+                    const diameter = Math.sqrt(count) * 1.3;
 
-                        return `
+                    return `
                             <div class="legend-row">
                                 <span class="legend-symbol">
                                     <span class="legend-circle"
@@ -138,7 +151,7 @@ async function loadData() {
                                 ${count.toLocaleString("en-US")} records
                             </div>
                         `;
-                    }).join("")}
+                }).join("")}
 
                     <small>Circle area represents record count.</small>
                 `;
@@ -222,10 +235,7 @@ async function loadData() {
             // Update cluster layer
             const inspectionLayer = L.geoJSON(filteredData, {
                 onEachFeature: function (feature, layer) {
-                    layer.bindPopup(
-                        "Inspection records: " +
-                        feature.properties.registos.toLocaleString("en-US")
-                    );
+                    layer.bindPopup(createLocationPopup(feature));
                 }
             });
 
@@ -259,12 +269,15 @@ async function loadData() {
             yearFilter.value = "all";
             categoryFilter.value = "all";
             resultFilter.value = "all";
-
             updateMap();
         });
 
         // Initial map display
         updateMap();
+
+        // Hide loading message after successful data loading
+        document.getElementById("mapStatus").hidden = true;
+        map.invalidateSize();
 
         if (markers.getBounds().isValid()) {
             map.fitBounds(markers.getBounds());
@@ -272,6 +285,13 @@ async function loadData() {
 
     } catch (error) {
         console.error("Error loading dataset:", error);
+
+        const status = document.getElementById("mapStatus");
+
+        status.textContent =
+            "Unable to load inspection data. Please refresh the page.";
+        status.classList.add("error");
+        status.hidden = false;
     }
 }
 

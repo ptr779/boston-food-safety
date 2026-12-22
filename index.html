@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,20 +8,17 @@
     <title>Boston Food Safety Explorer</title>
 
     <!-- Leaflet CSS -->
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 
     <!-- MarkerCluster CSS -->
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 
-    <link rel="stylesheet"
-        href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css">
-    
-        <!-- Project CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css">
+
+    <!-- Project CSS -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -45,60 +43,61 @@
 
     </section>
     <main>
-        <main>
 
-    <!-- Filter panel -->
-    <section class="filters">
+        <!-- Filter panel -->
+        <section class="filters">
 
-        <div class="filter-group">
-            <label for="yearFilter">Year</label>
-            <select id="yearFilter">
-                <option value="all">All years</option>
-            </select>
-        </div>
+            <div class="filter-group">
+                <label for="yearFilter">Year</label>
+                <select id="yearFilter">
+                    <option value="all">All years</option>
+                </select>
+            </div>
 
-        <div class="filter-group">
-            <label for="categoryFilter">Establishment category</label>
-            <select id="categoryFilter">
-                <option value="all">All categories</option>
-            </select>
-        </div>
+            <div class="filter-group">
+                <label for="categoryFilter">Establishment category</label>
+                <select id="categoryFilter">
+                    <option value="all">All categories</option>
+                </select>
+            </div>
 
-        <div class="filter-group">
-            <label for="resultFilter">Inspection result</label>
-            <select id="resultFilter">
-                <option value="all">All results</option>
-            </select>
-        </div>
+            <div class="filter-group">
+                <label for="resultFilter">Inspection result</label>
+                <select id="resultFilter">
+                    <option value="all">All results</option>
+                </select>
+            </div>
 
-        <button id="resetFilters">Reset filters</button>
+            <button id="resetFilters">Reset filters</button>
 
-    </section>
+        </section>
+        <p id="mapStatus" class="map-status" role="status">
+            Loading inspection records...
+        </p>
+        <div id="map"></div>
 
-    <div id="map"></div>
-
-        </main>
-        <footer class="data-source">
-            <strong>Data source:</strong> Boston food establishment inspection dataset,
-            provided through the WebGIS course, University of Porto.
-
-            <br>
-
-            <strong>Data limitations:</strong> 176,779 records (28.24%) lack geographic
-            coordinates and are excluded from the map. Record counts do not necessarily
-            represent unique inspections or establishments. Historical data should not
-            be interpreted as current food safety conditions.
-        </footer>
     </main>
+    <footer class="data-source">
+        <strong>Data source:</strong> Boston food establishment inspection dataset,
+        provided through the WebGIS course, University of Porto.
+
+        <br>
+
+        <strong>Data limitations:</strong> 176,779 records (28.24%) lack geographic
+        coordinates and are excluded from the map. Record counts do not necessarily
+        represent unique inspections or establishments. Historical data should not
+        be interpreted as current food safety conditions.
+    </footer>
 
     <!-- Leaflet JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
     <!-- MarkerCluster JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <!-- Project JavaScript -->
-     <script src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js"></script>
     <script src="js/map.js"></script>
 
 </body>
+
 </html>

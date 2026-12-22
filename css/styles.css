@@ -24,6 +24,7 @@ header p {
     height: 75vh;
     width: 100%;
 }
+
 /* Filter panel */
 
 .filters {
@@ -71,6 +72,7 @@ header p {
 #resetFilters:hover {
     background-color: #e2e8f0;
 }
+
 /* Summary indicators */
 
 .summary {
@@ -104,11 +106,13 @@ header p {
     font-weight: bold;
     color: #2E75B6;
 }
+
 /* Neutral basemap */
 
 #map .leaflet-tile-pane {
     filter: none;
 }
+
 /* Custom marker cluster colors */
 
 .marker-cluster-small {
@@ -141,6 +145,7 @@ header p {
 .marker-cluster div {
     font-weight: bold;
 }
+
 /* Compact application layout */
 
 body {
@@ -192,6 +197,7 @@ main {
     flex: 1;
     min-height: 420px;
 }
+
 /* Dynamic map legend */
 
 .map-legend {
@@ -243,6 +249,7 @@ main {
     margin-top: 8px;
     color: #64748b;
 }
+
 /* Data source and limitations */
 .data-source {
     padding: 12px 24px;
@@ -256,6 +263,7 @@ main {
 .data-source strong {
     color: #243447;
 }
+
 /* Fit the application within the browser window */
 body {
     height: 100dvh;
@@ -276,4 +284,22 @@ main {
     padding: 8px 24px;
     font-size: 11px;
     line-height: 1.4;
+}
+
+/* Dataset loading and error messages */
+.map-status {
+    margin: 0;
+    padding: 10px 24px;
+    background-color: #eaf2f8;
+    color: #2E75B6;
+    font-size: 13px;
+    text-align: center;
+}
+
+.map-status.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+#mapStatus[hidden] {
+    display: none !important;
 }
