@@ -104,3 +104,176 @@ header p {
     font-weight: bold;
     color: #2E75B6;
 }
+/* Neutral basemap */
+
+#map .leaflet-tile-pane {
+    filter: none;
+}
+/* Custom marker cluster colors */
+
+.marker-cluster-small {
+    background-color: #dbeafe;
+}
+
+.marker-cluster-small div {
+    background-color: #93c5fd;
+    color: #243447;
+}
+
+.marker-cluster-medium {
+    background-color: #93c5fd;
+}
+
+.marker-cluster-medium div {
+    background-color: #60a5fa;
+    color: #243447;
+}
+
+.marker-cluster-large {
+    background-color: #bfdbfe;
+}
+
+.marker-cluster-large div {
+    background-color: #2563a6;
+    color: #ffffff;
+}
+
+.marker-cluster div {
+    font-weight: bold;
+}
+/* Compact application layout */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    padding: 14px 24px;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 14px;
+}
+
+.summary {
+    padding: 12px 24px;
+    gap: 16px;
+}
+
+.summary-card {
+    padding: 10px 16px;
+    gap: 4px;
+}
+
+.summary-value {
+    font-size: 26px;
+}
+
+.filters {
+    padding: 12px 24px;
+    gap: 16px;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+#map {
+    height: auto;
+    flex: 1;
+    min-height: 420px;
+}
+/* Dynamic map legend */
+
+.map-legend {
+    padding: 12px 15px;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+    color: #243447;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.map-legend strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+}
+
+.legend-symbol {
+    width: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.legend-circle {
+    display: inline-block;
+    border: 1px solid #2e75b6;
+    border-radius: 50%;
+    background-color: rgba(46, 117, 182, 0.55);
+    box-sizing: border-box;
+}
+
+.map-legend small {
+    display: block;
+    margin-top: 8px;
+    color: #64748b;
+}
+/* Data source and limitations */
+.data-source {
+    padding: 12px 24px;
+    background-color: #ffffff;
+    border-top: 1px solid #dddddd;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.data-source strong {
+    color: #243447;
+}
+/* Fit the application within the browser window */
+body {
+    height: 100dvh;
+}
+
+main {
+    flex: 1;
+    min-height: 0;
+}
+
+#map {
+    flex: 1;
+    min-height: 300px;
+}
+
+.data-source {
+    flex-shrink: 0;
+    padding: 8px 24px;
+    font-size: 11px;
+    line-height: 1.4;
+}

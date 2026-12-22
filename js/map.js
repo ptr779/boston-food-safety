@@ -1,10 +1,13 @@
 // Initialize the map centered on Boston
-const map = L.map("map").setView([42.315, -71.085], 12);
+const map = L.map("map", {
+    scrollWheelZoom: false,
+    minZoom: 1,
+    maxZoom: 19
+}).setView([42.315, -71.085], 12);
 
 // Add OpenStreetMap basemap
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap contributors",
-    maxZoom: 19
+L.maplibreGL({
+    style: "https://tiles.openfreemap.org/styles/liberty"
 }).addTo(map);
 
 // Add map scale
@@ -79,6 +82,74 @@ async function loadData() {
         }, null, {
             collapsed: false
         }).addTo(map);
+
+        // Create dynamic map legend
+        const legend = L.control({ position: "bottomright" });
+
+        legend.onAdd = function () {
+            return L.DomUtil.create("div", "map-legend");
+        };
+
+        legend.addTo(map);
+
+        function updateLegend() {
+
+            const container = legend.getContainer();
+
+            if (map.hasLayer(markers)) {
+
+                container.innerHTML = `
+                    <strong>Geographic locations</strong>
+
+                    <div class="legend-row">
+                        <span class="legend-dot" style="background:#93c5fd"></span>
+                        2–9 locations
+                    </div>
+
+                    <div class="legend-row">
+                        <span class="legend-dot" style="background:#60a5fa"></span>
+                        10–99 locations
+                    </div>
+
+                    <div class="legend-row">
+                        <span class="legend-dot" style="background:#2563a6"></span>
+                        100+ locations
+                    </div>
+
+                    <small>Blue pin: individual location</small>
+                `;
+
+            } else {
+
+                container.innerHTML = `
+                    <strong>Records per location</strong>
+
+                    ${[25, 100, 1000].map(count => {
+                        const diameter = Math.sqrt(count) * 1.3;
+
+                        return `
+                            <div class="legend-row">
+                                <span class="legend-symbol">
+                                    <span class="legend-circle"
+                                        style="width:${diameter}px;
+                                            height:${diameter}px">
+                                    </span>
+                                </span>
+                                ${count.toLocaleString("en-US")} records
+                            </div>
+                        `;
+                    }).join("")}
+
+                    <small>Circle area represents record count.</small>
+                `;
+            }
+        }
+
+        // Update legend when visualization changes
+        map.on("baselayerchange", updateLegend);
+
+        // Display initial legend
+        updateLegend();
 
         // Update both map layers according to selected filters
         function updateMap() {
