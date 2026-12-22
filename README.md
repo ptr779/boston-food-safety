@@ -2,6 +2,10 @@
 
 An interactive WebGIS application developed as part of the WebGIS Applications course at the University of Porto during the 2026/2027 academic year - Mini Project 2.
 
+## Live Application
+
+[Boston Food Safety Explorer](https://ptr779.github.io/boston-food-safety/)
+
 ## Project Objective
 
 The application enables users to explore the spatial distribution of food establishment inspection records in Boston between 2006 and 2020 through interactive maps and dynamic filtering.
@@ -58,8 +62,7 @@ The application was implemented, tested and refined iteratively by the author. A
 
 ## Author
 
-Piotr Tomasz Rabicki
-Student ID: 202501411  
-University of Porto  
-WebGIS Applications — Mini Project 2  
+Piotr Rabicki<br>
+University of Porto<br>
+WebGIS Applications — Mini Project 2<br>
 Academic year 2026/2027
